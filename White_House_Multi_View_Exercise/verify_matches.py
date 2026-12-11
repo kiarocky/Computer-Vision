@@ -5,6 +5,7 @@ import argparse
 from pathlib import Path
 
 import cv2
+import numpy as np
 
 
 def verify(image_a: Path, image_b: Path, output: Path, max_features: int = 3000):
@@ -18,13 +19,15 @@ def verify(image_a: Path, image_b: Path, output: Path, max_features: int = 3000)
     if desc_a is None or desc_b is None:
         raise RuntimeError("Not enough image texture to compute feature descriptors.")
     pairs = cv2.BFMatcher(cv2.NORM_HAMMING).knnMatch(desc_a, desc_b, k=2)
-    good = [m for m, n in pairs if m.distance < 0.75 * n.distance]
+    # knnMatch may return a one-item row when the train image has too few
+    # descriptors. Ignore those rows instead of raising during tuple unpacking.
+    good = [row[0] for row in pairs if len(row) == 2 and row[0].distance < 0.75 * row[1].distance]
     if len(good) < 8:
         raise RuntimeError(f"Only {len(good)} tentative matches; at least 8 are needed for a fundamental matrix.")
     points_a = [key_a[m.queryIdx].pt for m in good]
     points_b = [key_b[m.trainIdx].pt for m in good]
     fundamental, mask = cv2.findFundamentalMat(
-        __import__("numpy").float32(points_a), __import__("numpy").float32(points_b), cv2.FM_RANSAC,
+        np.float32(points_a), np.float32(points_b), cv2.FM_RANSAC,
         1.5, 0.995,
     )
     if fundamental is None or mask is None:

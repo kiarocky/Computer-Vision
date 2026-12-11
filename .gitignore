@@ -6,3 +6,11 @@ __pycache__/
 .ipynb_checkpoints/
 **/.ipynb_checkpoints/
 *.py[cod]
+/tools/
+Refinery_SfM_MVS/source_panoramas/
+Refinery_SfM_MVS/reconstruction/
+Refinery_SfM_MVS/dense/
+Refinery_SfM_MVS/database.db
+Refinery_SfM_MVS/raw_e57_prefix.bin
+
+Refinery_SfM_MVS/*.log

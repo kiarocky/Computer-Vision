@@ -1,0 +1,290 @@
+[
+  {
+    "file": "FARO_Scan_295_yaw000.jpg",
+    "source_panorama": "FARO_Scan_295.png",
+    "yaw_degrees_within_panorama": 0,
+    "fov_degrees": 90,
+    "width": 960,
+    "height": 960
+  },
+  {
+    "file": "FARO_Scan_295_yaw060.jpg",
+    "source_panorama": "FARO_Scan_295.png",
+    "yaw_degrees_within_panorama": 60,
+    "fov_degrees": 90,
+    "width": 960,
+    "height": 960
+  },
+  {
+    "file": "FARO_Scan_295_yaw120.jpg",
+    "source_panorama": "FARO_Scan_295.png",
+    "yaw_degrees_within_panorama": 120,
+    "fov_degrees": 90,
+    "width": 960,
+    "height": 960
+  },
+  {
+    "file": "FARO_Scan_295_yaw180.jpg",
+    "source_panorama": "FARO_Scan_295.png",
+    "yaw_degrees_within_panorama": 180,
+    "fov_degrees": 90,
+    "width": 960,
+    "height": 960
+  },
+  {
+    "file": "FARO_Scan_295_yaw240.jpg",
+    "source_panorama": "FARO_Scan_295.png",
+    "yaw_degrees_within_panorama": 240,
+    "fov_degrees": 90,
+    "width": 960,
+    "height": 960
+  },
+  {
+    "file": "FARO_Scan_295_yaw300.jpg",
+    "source_panorama": "FARO_Scan_295.png",
+    "yaw_degrees_within_panorama": 300,
+    "fov_degrees": 90,
+    "width": 960,
+    "height": 960
+  },
+  {
+    "file": "FARO_Scan_296_yaw000.jpg",
+    "source_panorama": "FARO_Scan_296.png",
+    "yaw_degrees_within_panorama": 0,
+    "fov_degrees": 90,
+    "width": 960,
+    "height": 960
+  },
+  {
+    "file": "FARO_Scan_296_yaw060.jpg",
+    "source_panorama": "FARO_Scan_296.png",
+    "yaw_degrees_within_panorama": 60,
+    "fov_degrees": 90,
+    "width": 960,
+    "height": 960
+  },
+  {
+    "file": "FARO_Scan_296_yaw120.jpg",
+    "source_panorama": "FARO_Scan_296.png",
+    "yaw_degrees_within_panorama": 120,
+    "fov_degrees": 90,
+    "width": 960,
+    "height": 960
+  },
+  {
+    "file": "FARO_Scan_296_yaw180.jpg",
+    "source_panorama": "FARO_Scan_296.png",
+    "yaw_degrees_within_panorama": 180,
+    "fov_degrees": 90,
+    "width": 960,
+    "height": 960
+  },
+  {
+    "file": "FARO_Scan_296_yaw240.jpg",
+    "source_panorama": "FARO_Scan_296.png",
+    "yaw_degrees_within_panorama": 240,
+    "fov_degrees": 90,
+    "width": 960,
+    "height": 960
+  },
+  {
+    "file": "FARO_Scan_296_yaw300.jpg",
+    "source_panorama": "FARO_Scan_296.png",
+    "yaw_degrees_within_panorama": 300,
+    "fov_degrees": 90,
+    "width": 960,
+    "height": 960
+  },
+  {
+    "file": "FARO_Scan_297_yaw000.jpg",
+    "source_panorama": "FARO_Scan_297.png",
+    "yaw_degrees_within_panorama": 0,
+    "fov_degrees": 90,
+    "width": 960,
+    "height": 960
+  },
+  {
+    "file": "FARO_Scan_297_yaw060.jpg",
+    "source_panorama": "FARO_Scan_297.png",
+    "yaw_degrees_within_panorama": 60,
+    "fov_degrees": 90,
+    "width": 960,
+    "height": 960
+  },
+  {
+    "file": "FARO_Scan_297_yaw120.jpg",
+    "source_panorama": "FARO_Scan_297.png",
+    "yaw_degrees_within_panorama": 120,
+    "fov_degrees": 90,
+    "width": 960,
+    "height": 960
+  },
+  {
+    "file": "FARO_Scan_297_yaw180.jpg",
+    "source_panorama": "FARO_Scan_297.png",
+    "yaw_degrees_within_panorama": 180,
+    "fov_degrees": 90,
+    "width": 960,
+    "height": 960
+  },
+  {
+    "file": "FARO_Scan_297_yaw240.jpg",
+    "source_panorama": "FARO_Scan_297.png",
+    "yaw_degrees_within_panorama": 240,
+    "fov_degrees": 90,
+    "width": 960,
+    "height": 960
+  },
+  {
+    "file": "FARO_Scan_297_yaw300.jpg",
+    "source_panorama": "FARO_Scan_297.png",
+    "yaw_degrees_within_panorama": 300,
+    "fov_degrees": 90,
+    "width": 960,
+    "height": 960
+  },
+  {
+    "file": "FARO_Scan_298_yaw000.jpg",
+    "source_panorama": "FARO_Scan_298.png",
+    "yaw_degrees_within_panorama": 0,
+    "fov_degrees": 90,
+    "width": 960,
+    "height": 960
+  },
+  {
+    "file": "FARO_Scan_298_yaw060.jpg",
+    "source_panorama": "FARO_Scan_298.png",
+    "yaw_degrees_within_panorama": 60,
+    "fov_degrees": 90,
+    "width": 960,
+    "height": 960
+  },
+  {
+    "file": "FARO_Scan_298_yaw120.jpg",
+    "source_panorama": "FARO_Scan_298.png",
+    "yaw_degrees_within_panorama": 120,
+    "fov_degrees": 90,
+    "width": 960,
+    "height": 960
+  },
+  {
+    "file": "FARO_Scan_298_yaw180.jpg",
+    "source_panorama": "FARO_Scan_298.png",
+    "yaw_degrees_within_panorama": 180,
+    "fov_degrees": 90,
+    "width": 960,
+    "height": 960
+  },
+  {
+    "file": "FARO_Scan_298_yaw240.jpg",
+    "source_panorama": "FARO_Scan_298.png",
+    "yaw_degrees_within_panorama": 240,
+    "fov_degrees": 90,
+    "width": 960,
+    "height": 960
+  },
+  {
+    "file": "FARO_Scan_298_yaw300.jpg",
+    "source_panorama": "FARO_Scan_298.png",
+    "yaw_degrees_within_panorama": 300,
+    "fov_degrees": 90,
+    "width": 960,
+    "height": 960
+  },
+  {
+    "file": "FARO_Scan_299_yaw000.jpg",
+    "source_panorama": "FARO_Scan_299.png",
+    "yaw_degrees_within_panorama": 0,
+    "fov_degrees": 90,
+    "width": 960,
+    "height": 960
+  },
+  {
+    "file": "FARO_Scan_299_yaw060.jpg",
+    "source_panorama": "FARO_Scan_299.png",
+    "yaw_degrees_within_panorama": 60,
+    "fov_degrees": 90,
+    "width": 960,
+    "height": 960
+  },
+  {
+    "file": "FARO_Scan_299_yaw120.jpg",
+    "source_panorama": "FARO_Scan_299.png",
+    "yaw_degrees_within_panorama": 120,
+    "fov_degrees": 90,
+    "width": 960,
+    "height": 960
+  },
+  {
+    "file": "FARO_Scan_299_yaw180.jpg",
+    "source_panorama": "FARO_Scan_299.png",
+    "yaw_degrees_within_panorama": 180,
+    "fov_degrees": 90,
+    "width": 960,
+    "height": 960
+  },
+  {
+    "file": "FARO_Scan_299_yaw240.jpg",
+    "source_panorama": "FARO_Scan_299.png",
+    "yaw_degrees_within_panorama": 240,
+    "fov_degrees": 90,
+    "width": 960,
+    "height": 960
+  },
+  {
+    "file": "FARO_Scan_299_yaw300.jpg",
+    "source_panorama": "FARO_Scan_299.png",
+    "yaw_degrees_within_panorama": 300,
+    "fov_degrees": 90,
+    "width": 960,
+    "height": 960
+  },
+  {
+    "file": "FARO_Scan_300_yaw000.jpg",
+    "source_panorama": "FARO_Scan_300.png",
+    "yaw_degrees_within_panorama": 0,
+    "fov_degrees": 90,
+    "width": 960,
+    "height": 960
+  },
+  {
+    "file": "FARO_Scan_300_yaw060.jpg",
+    "source_panorama": "FARO_Scan_300.png",
+    "yaw_degrees_within_panorama": 60,
+    "fov_degrees": 90,
+    "width": 960,
+    "height": 960
+  },
+  {
+    "file": "FARO_Scan_300_yaw120.jpg",
+    "source_panorama": "FARO_Scan_300.png",
+    "yaw_degrees_within_panorama": 120,
+    "fov_degrees": 90,
+    "width": 960,
+    "height": 960
+  },
+  {
+    "file": "FARO_Scan_300_yaw180.jpg",
+    "source_panorama": "FARO_Scan_300.png",
+    "yaw_degrees_within_panorama": 180,
+    "fov_degrees": 90,
+    "width": 960,
+    "height": 960
+  },
+  {
+    "file": "FARO_Scan_300_yaw240.jpg",
+    "source_panorama": "FARO_Scan_300.png",
+    "yaw_degrees_within_panorama": 240,
+    "fov_degrees": 90,
+    "width": 960,
+    "height": 960
+  },
+  {
+    "file": "FARO_Scan_300_yaw300.jpg",
+    "source_panorama": "FARO_Scan_300.png",
+    "yaw_degrees_within_panorama": 300,
+    "fov_degrees": 90,
+    "width": 960,
+    "height": 960
+  }
+]

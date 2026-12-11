@@ -1,0 +1,45 @@
+{
+  "dataset": "NORA",
+  "doi": "10.5281/zenodo.15269127",
+  "license": "CC BY 4.0",
+  "record_url": "https://zenodo.org/records/15269127",
+  "archive": "panoramic_images.zip",
+  "selected_scans": [
+    {
+      "file": "FARO_Scan_295.png",
+      "source_archive_member": "panoramic_images/FARO_Scan_295.png",
+      "bytes": 195468679,
+      "sha256": "26b67b627e5866f87d045677b0048f22d76d21df02b372a746e6d5d868c7ac5b"
+    },
+    {
+      "file": "FARO_Scan_296.png",
+      "source_archive_member": "panoramic_images/FARO_Scan_296.png",
+      "bytes": 217579478,
+      "sha256": "d7e91e437521ed93c93dd465992e65e469a4ced38f64ea88afbef6aaa93dd43f"
+    },
+    {
+      "file": "FARO_Scan_297.png",
+      "source_archive_member": "panoramic_images/FARO_Scan_297.png",
+      "bytes": 189920561,
+      "sha256": "9529ba221feeefc80a4390657c3dcee989234b071e750d783ff9501fc2c94daf"
+    },
+    {
+      "file": "FARO_Scan_298.png",
+      "source_archive_member": "panoramic_images/FARO_Scan_298.png",
+      "bytes": 197201935,
+      "sha256": "6ee0145f6d072a23f457156afaf6ff7ef2bc007b2bcfbca099c173526497f7aa"
+    },
+    {
+      "file": "FARO_Scan_299.png",
+      "source_archive_member": "panoramic_images/FARO_Scan_299.png",
+      "bytes": 196107896,
+      "sha256": "85d6aed9fc162505aaf7f88051f1a1b11beb32dc1f708f4e32cae12b779207a6"
+    },
+    {
+      "file": "FARO_Scan_300.png",
+      "source_archive_member": "panoramic_images/FARO_Scan_300.png",
+      "bytes": 216487101,
+      "sha256": "217ecfa1e4aa18aa808c5d2064d23e9a92a85d797a04a3eebfb2c50aea094673"
+    }
+  ]
+}

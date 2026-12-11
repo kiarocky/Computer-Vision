@@ -1,0 +1,157 @@
+{
+  "checkerboard_inner_corners": [
+    8,
+    6
+  ],
+  "square_size_mm": 40.0,
+  "image_size_px": [
+    1280,
+    960
+  ],
+  "views_used": [
+    "Kia6x8Canon00.JPG",
+    "Kia6x8Canon01.JPG",
+    "Kia6x8Canon02.JPG",
+    "Kia6x8Canon03.JPG",
+    "Kia6x8Canon04.JPG",
+    "Kia6x8Canon05.JPG",
+    "Kia6x8Canon06.JPG",
+    "Kia6x8Canon07.JPG",
+    "Kia6x8Canon08.JPG",
+    "Kia6x8Canon09.JPG",
+    "Kia6x8Canon10.JPG",
+    "Kia6x8Canon11.JPG",
+    "Kia6x8Canon12.JPG",
+    "Kia6x8Canon13.JPG",
+    "Kia6x8Canon14.JPG",
+    "Kia6x8Canon15.JPG",
+    "Kia6x8Canon16.JPG",
+    "Kia6x8Canon17.JPG",
+    "Kia6x8Canon18.JPG",
+    "Kia6x8Canon19.JPG",
+    "Kia6x8Canon20.JPG",
+    "Kia6x8Canon21.JPG",
+    "Kia6x8Canon22.JPG"
+  ],
+  "views_skipped": [],
+  "rms_reprojection_error_px": 0.8034955069725236,
+  "per_view_reprojection_error": [
+    {
+      "file": "Kia6x8Canon00.JPG",
+      "reprojection_error_px": 0.6643782822057711
+    },
+    {
+      "file": "Kia6x8Canon01.JPG",
+      "reprojection_error_px": 0.5645358437922838
+    },
+    {
+      "file": "Kia6x8Canon02.JPG",
+      "reprojection_error_px": 0.8387491599561153
+    },
+    {
+      "file": "Kia6x8Canon03.JPG",
+      "reprojection_error_px": 0.965083150071349
+    },
+    {
+      "file": "Kia6x8Canon04.JPG",
+      "reprojection_error_px": 0.9269635347361912
+    },
+    {
+      "file": "Kia6x8Canon05.JPG",
+      "reprojection_error_px": 1.1076259640478967
+    },
+    {
+      "file": "Kia6x8Canon06.JPG",
+      "reprojection_error_px": 1.0755239580099913
+    },
+    {
+      "file": "Kia6x8Canon07.JPG",
+      "reprojection_error_px": 0.9106241729894311
+    },
+    {
+      "file": "Kia6x8Canon08.JPG",
+      "reprojection_error_px": 1.0157070207465422
+    },
+    {
+      "file": "Kia6x8Canon09.JPG",
+      "reprojection_error_px": 0.6974408906465028
+    },
+    {
+      "file": "Kia6x8Canon10.JPG",
+      "reprojection_error_px": 0.8246440849930731
+    },
+    {
+      "file": "Kia6x8Canon11.JPG",
+      "reprojection_error_px": 0.705814922418274
+    },
+    {
+      "file": "Kia6x8Canon12.JPG",
+      "reprojection_error_px": 0.9260722743003634
+    },
+    {
+      "file": "Kia6x8Canon13.JPG",
+      "reprojection_error_px": 0.7397291161491307
+    },
+    {
+      "file": "Kia6x8Canon14.JPG",
+      "reprojection_error_px": 0.6130381883186093
+    },
+    {
+      "file": "Kia6x8Canon15.JPG",
+      "reprojection_error_px": 0.7209938002225117
+    },
+    {
+      "file": "Kia6x8Canon16.JPG",
+      "reprojection_error_px": 0.2820241859672247
+    },
+    {
+      "file": "Kia6x8Canon17.JPG",
+      "reprojection_error_px": 0.22492864988141203
+    },
+    {
+      "file": "Kia6x8Canon18.JPG",
+      "reprojection_error_px": 0.582594877006997
+    },
+    {
+      "file": "Kia6x8Canon19.JPG",
+      "reprojection_error_px": 0.5178398055613589
+    },
+    {
+      "file": "Kia6x8Canon20.JPG",
+      "reprojection_error_px": 0.25292942687337844
+    },
+    {
+      "file": "Kia6x8Canon21.JPG",
+      "reprojection_error_px": 1.2030056954033521
+    },
+    {
+      "file": "Kia6x8Canon22.JPG",
+      "reprojection_error_px": 1.0659246876394257
+    }
+  ],
+  "camera_matrix": [
+    [
+      1057.7513283693702,
+      0.0,
+      631.6426947620976
+    ],
+    [
+      0.0,
+      1058.4709408362571,
+      458.54378688264194
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "distortion_coefficients": [
+    0.021308015122494865,
+    -0.7876816168609043,
+    -0.004437048207656744,
+    0.0019266595167218977,
+    2.5541814715569826
+  ],
+  "note": "Reprojection error is an internal fit diagnostic, not independent ground-truth accuracy."
+}

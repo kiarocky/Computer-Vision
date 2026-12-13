@@ -19,6 +19,7 @@ $database = Join-Path $work 'database.db'
 $sparse = Join-Path $work 'sparse'
 $dense = Join-Path $work 'dense'
 $mvs = Join-Path $work 'openmvs'
+$results = Join-Path $PSScriptRoot 'results'
 if (-not (Test-Path $images)) { throw "Images directory not found: $images. Run make_views.py first." }
 if (-not (Test-Path (Join-Path $images $InitialImage1))) { throw "Initial image not found: $InitialImage1" }
 if (-not (Test-Path (Join-Path $images $InitialImage2))) { throw "Initial image not found: $InitialImage2" }
@@ -63,3 +64,19 @@ try {
 Write-Host "SfM sparse model: $($model.FullName)"
 Write-Host "MVS dense point cloud: $(Join-Path $mvs 'scene_dense.ply')"
 Write-Host "MVS mesh: $(Join-Path $mvs 'scene_dense_mesh.ply')"
+$denseResult = Join-Path $mvs 'scene_dense.ply'
+$meshResult = Join-Path $mvs 'scene_dense_mesh.ply'
+if (-not (Test-Path $denseResult)) { throw "OpenMVS dense point cloud was not created: $denseResult" }
+if (-not (Test-Path $meshResult)) { throw "OpenMVS surface mesh was not created: $meshResult" }
+New-Item -ItemType Directory -Force -Path $results | Out-Null
+$savedDense = Join-Path $results 'refinery_dense_points.ply'
+$savedMesh = Join-Path $results 'refinery_mesh.ply'
+$savedPng = Join-Path $results 'refinery_mesh_preview.png'
+$savedViewer = Join-Path $results 'refinery_mesh_viewer.html'
+Copy-Item -LiteralPath $denseResult -Destination $savedDense -Force
+Copy-Item -LiteralPath $meshResult -Destination $savedMesh -Force
+& $PythonExe (Join-Path $PSScriptRoot 'make_preview.py') $savedMesh $savedPng
+if ($LASTEXITCODE -ne 0) { throw 'Shaded mesh preview generation failed.' }
+& $PythonExe (Join-Path $PSScriptRoot 'make_interactive_preview.py') $savedMesh $savedViewer
+if ($LASTEXITCODE -ne 0) { throw 'Interactive mesh viewer generation failed.' }
+Write-Host "Saved 3D results and previews under: $results"

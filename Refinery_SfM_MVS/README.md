@@ -7,14 +7,14 @@ An image-based reconstruction project using selected views of the NORA industria
 1. Download six adjacent panorama captures from the official Zenodo record with `download_nora_sample.py` (about 1.2 GB of original panorama data; they are not copied into Git).
 2. Reproject each equirectangular panorama into six overlapping perspective images using `make_views.py` (90° field of view, 60° yaw spacing).
 3. Run COLMAP Structure-from-Motion to estimate camera poses and a sparse point cloud. The pipeline seeds incremental mapping with a cross-station image pair that was verified to have a usable baseline; IDs are looked up by image name, not hard-coded.
-4. Import the undistorted COLMAP scene into OpenMVS; estimate MVS neighbor pairs from the image-pair baselines, densify it and reconstruct a surface mesh on CPU.
+4. Import the undistorted COLMAP scene into OpenMVS; densify the full 960-pixel views using up to eight neighbors, then reconstruct a surface mesh on CPU. Mesh cleanup uses free-space support, a stricter spurious-face filter and no automatic hole closing, so unseen gaps between pipes and frames are not bridged into large solid sheets.
 5. Copy the dense cloud and reconstructed triangle mesh into `results/`, then generate both a shaded mesh image and a self-contained interactive 3D viewer.
 
-The saved perspective views are the compact, redistributable working sample. Each image has its source panorama and orientation recorded in `view_manifest.json`. Because these are separate TLS scanner stations rather than a handheld camera sequence, and the input panoramas are reprojected into virtual perspective cameras, the SfM reconstruction is partial. In the recorded run, COLMAP registered 31 of 36 views and produced 545 sparse points with a mean reprojection error of 0.488 px. OpenMVS generated 6,897 dense points and a mesh with 5,076 vertices and 10,140 faces. This is a sample reconstruction, not a survey-grade model; reflections, repeated pipes, dark surfaces and occlusion limit matching and dense depth estimation.
+The saved perspective views are the compact, redistributable working sample. Each image has its source panorama and orientation recorded in `view_manifest.json`. Because these are separate TLS scanner stations rather than a handheld camera sequence, and the input panoramas are reprojected into virtual perspective cameras, the SfM reconstruction is partial. In the earlier recorded run, COLMAP registered 31 of 36 views and produced 545 sparse points with a mean reprojection error of 0.488 px. OpenMVS generated 6,897 dense points and a mesh with 5,076 vertices and 10,140 faces. That earlier mesh visibly bridged unobserved gaps and should be treated as a diagnostic output; the updated pipeline below disables automatic hole closing and tightens mesh cleanup. Reflections, repeated pipes, dark surfaces and occlusion still limit image matching and depth estimation, so this is not a survey-grade model.
 
-View contact sheet: `results/views_contact.jpg`. The committed surface mesh contains 5,076 vertices and 10,140 triangular faces. The PNG below is rendered from those triangles (not from the point cloud). For rotation, zoom and wireframe inspection, open the [interactive 3D viewer](results/refinery_mesh_viewer.html) in a browser. The original PLY outputs are `results/refinery_dense_points.ply` and `results/refinery_mesh.ply`; the mesh also opens in CloudCompare or MeshLab. The SfM coordinate scale and axes are arbitrary because the image-only reconstruction has no metric control points.
+View contact sheet: `results/views_contact.jpg`. The currently committed surface mesh (5,076 vertices and 10,140 faces) is from the earlier run and contains false bridges; its preview is retained only to show the diagnosed failure. Re-run the updated pipeline below to replace the mesh, PNG and interactive viewer with the cleaned reconstruction. The original PLY outputs open in CloudCompare or MeshLab. The SfM coordinate scale and axes are arbitrary because the image-only reconstruction has no metric control points.
 
-![Shaded triangular surface mesh reconstructed from the NORA views](results/refinery_mesh_preview.png)
+![Earlier diagnostic mesh with unsupported bridges; regenerate using the updated pipeline below](results/refinery_mesh_preview.png)
 
 ## Setup
 
@@ -32,7 +32,7 @@ python make_views.py
 python make_contact_sheet.py
 ```
 
-After running the reconstruction, `run_colmap.ps1` copies the OpenMVS dense cloud and mesh to `results/` and creates both previews automatically. To regenerate them from a mesh later:
+After running the reconstruction, `run_colmap.ps1` copies the OpenMVS dense cloud and mesh to `results/` and creates both previews automatically. The defaults use full input resolution (`-DenseResolutionLevel 0`, `-DenseMaxResolution 960`), up to eight source views, free-space support, `--remove-spurious 4`, and `--close-holes 0`. This is intended to keep unsupported surfaces open instead of filling gaps between plant structures. To regenerate previews from an existing mesh later:
 
 ```bash
 python make_preview.py results/refinery_mesh.ply results/refinery_mesh_preview.png
@@ -45,7 +45,7 @@ Install COLMAP and OpenMVS (Windows x64) from their official release pages. Put 
 ./run_colmap.ps1
 ```
 
-The pipeline uses COLMAP's CPU-capable sparse SfM and OpenMVS's CPU dense reconstruction, so an NVIDIA GPU is not required. Dense processing takes several minutes and memory. If only sparse SfM is needed, run `./run_colmap.ps1 -SkipDense`. Intermediate outputs are written under the ignored `reconstruction/` folder; the full-resolution 360° source panoramas under ignored `source_panoramas/` are not committed. The compact final PLY results and preview are committed under `results/`.
+The pipeline uses COLMAP's CPU-capable sparse SfM and OpenMVS's CPU dense reconstruction, so an NVIDIA GPU is not required. Full-resolution dense processing uses more memory and time than the earlier low-resolution run. If only sparse SfM is needed, run `./run_colmap.ps1 -SkipDense`. Intermediate outputs are written under the ignored `reconstruction/` folder; the full-resolution 360° source panoramas under ignored `source_panoramas/` are not committed. The compact final PLY results and preview are committed under `results/` after a successful rerun.
 
 ## Reproducibility and attribution
 

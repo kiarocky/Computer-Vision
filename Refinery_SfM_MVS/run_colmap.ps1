@@ -4,8 +4,8 @@ param(
     [string]$PythonExe = 'python',
     [string]$InitialImage1 = 'FARO_Scan_298_yaw120.jpg',
     [string]$InitialImage2 = 'FARO_Scan_299_yaw120.jpg',
-    [int]$DenseResolutionLevel = 3,
-    [int]$DenseMaxResolution = 640,
+    [int]$DenseResolutionLevel = 0,
+    [int]$DenseMaxResolution = 960,
     [switch]$SkipDense
 )
 $ErrorActionPreference = 'Stop'
@@ -56,9 +56,11 @@ $mvs = (Resolve-Path $mvs).Path
 if ($LASTEXITCODE -ne 0) { throw 'OpenMVS COLMAP import failed.' }
 Push-Location $mvs
 try {
-    & (Join-Path $OpenMvsBin 'DensifyPointCloud.exe') 'scene.mvs' --force-neighbors-from-images 1 --resolution-level $DenseResolutionLevel --max-resolution $DenseMaxResolution --min-resolution $DenseMaxResolution --number-views 6 --max-threads 4
+    & (Join-Path $OpenMvsBin 'DensifyPointCloud.exe') 'scene.mvs' --force-neighbors-from-images 1 --resolution-level $DenseResolutionLevel --max-resolution $DenseMaxResolution --min-resolution 640 --number-views 8 --max-threads 4
     if ($LASTEXITCODE -ne 0) { throw 'OpenMVS dense reconstruction failed.' }
-    & (Join-Path $OpenMvsBin 'ReconstructMesh.exe') 'scene_dense.mvs' -p 'scene_dense.ply'
+    # Avoid sealing large unseen cavities: OpenMVS's default hole closing can
+    # span gaps between sparse industrial structures and create a solid blob.
+    & (Join-Path $OpenMvsBin 'ReconstructMesh.exe') 'scene_dense.mvs' -p 'scene_dense.ply' --free-space-support 1 --remove-spurious 4 --remove-spikes 1 --close-holes 0 --smooth 0
     if ($LASTEXITCODE -ne 0) { throw 'OpenMVS mesh reconstruction failed.' }
 } finally { Pop-Location }
 Write-Host "SfM sparse model: $($model.FullName)"

@@ -1,0 +1,24 @@
+{
+  "dataset": "Amazon Berkeley Objects (ABO)",
+  "license": "CC BY 4.0",
+  "item_id": "B086T3Z27G",
+  "domain_name": "amazon.in",
+  "marketplace": "Amazon",
+  "item_name": "Klepe Men's Running Shoes",
+  "product_type": "SHOES",
+  "category": "/Categories/Shoes/Men's Shoes/Sports & Outdoor Shoes/Running Shoes",
+  "spin_id": null,
+  "3dmodel_id": null,
+  "image_ids": [
+    "710NZPHpc0L",
+    "81uX+7k+JkL",
+    "7158OeYRROL",
+    "71eiFyyVg3L",
+    "81jO+3eGUjL",
+    "81UgMdlZEgL",
+    "71xPXwxG3SL",
+    "71IcOqM14IL"
+  ],
+  "image_url_template": "https://m.media-amazon.com/images/I/{image_id}.jpg",
+  "usage_note": "Catalog-photo comparison only; this listing has no 360 spin sequence and no matching ABO 3D model. Not used for the COLMAP reconstruction."
+}

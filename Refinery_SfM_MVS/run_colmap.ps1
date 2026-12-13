@@ -2,8 +2,9 @@ param(
     [string]$ColmapExe = $env:COLMAP_EXE,
     [string]$OpenMvsBin = (Join-Path $PSScriptRoot '..\tools\openmvs\vc17\x64\Release'),
     [string]$PythonExe = 'python',
-    [string]$InitialImage1 = 'FARO_Scan_298_yaw120.jpg',
-    [string]$InitialImage2 = 'FARO_Scan_299_yaw120.jpg',
+    [string]$InitialImage1 = '',
+    [string]$InitialImage2 = '',
+    [string]$MaskPath = '',
     [int]$DenseResolutionLevel = 0,
     [int]$DenseMaxResolution = 960,
     [switch]$SkipDense
@@ -21,25 +22,53 @@ $dense = Join-Path $work 'dense'
 $mvs = Join-Path $work 'openmvs'
 $results = Join-Path $PSScriptRoot 'results'
 if (-not (Test-Path $images)) { throw "Images directory not found: $images. Run make_views.py first." }
-if (-not (Test-Path (Join-Path $images $InitialImage1))) { throw "Initial image not found: $InitialImage1" }
-if (-not (Test-Path (Join-Path $images $InitialImage2))) { throw "Initial image not found: $InitialImage2" }
+if ($MaskPath) {
+    if (-not (Test-Path $MaskPath -PathType Container)) { throw "Mask directory not found: $MaskPath" }
+    $MaskPath = (Resolve-Path $MaskPath).Path
+}
+if ($InitialImage1 -or $InitialImage2) {
+    if (-not ($InitialImage1 -and $InitialImage2)) { throw 'Set both InitialImage1 and InitialImage2, or leave both empty for automatic seed selection.' }
+    if (-not (Test-Path (Join-Path $images $InitialImage1) -PathType Leaf)) { throw "Initial image not found: $InitialImage1" }
+    if (-not (Test-Path (Join-Path $images $InitialImage2) -PathType Leaf)) { throw "Initial image not found: $InitialImage2" }
+}
 New-Item -ItemType Directory -Force -Path $work | Out-Null
 if (Test-Path $database) { Remove-Item -LiteralPath $database -Force }
 foreach ($path in @($sparse, $dense, $mvs)) {
     if (Test-Path $path) { Remove-Item -LiteralPath $path -Recurse -Force }
 }
 New-Item -ItemType Directory -Force -Path $sparse | Out-Null
-& $ColmapExe feature_extractor --database_path $database --image_path $images --ImageReader.single_camera 1 --ImageReader.camera_model PINHOLE --ImageReader.camera_params '480,480,479.5,479.5' --FeatureExtraction.use_gpu 0 --FeatureExtraction.num_threads 4
+$featureArgs = @('feature_extractor', '--database_path', $database, '--image_path', $images,
+    '--ImageReader.single_camera', '1', '--ImageReader.camera_model', 'PINHOLE',
+    '--ImageReader.camera_params', '480,480,479.5,479.5', '--FeatureExtraction.use_gpu', '0', '--FeatureExtraction.num_threads', '4')
+if ($MaskPath) { $featureArgs += @('--ImageReader.mask_path', $MaskPath) }
+& $ColmapExe @featureArgs
 if ($LASTEXITCODE -ne 0) { throw 'COLMAP feature extraction failed.' }
 & $ColmapExe exhaustive_matcher --database_path $database --FeatureMatching.use_gpu 0 --FeatureMatching.num_threads 4
 if ($LASTEXITCODE -ne 0) { throw 'COLMAP feature matching failed.' }
-$id1 = & $PythonExe (Join-Path $PSScriptRoot 'get_colmap_image_id.py') $database $InitialImage1
-if ($LASTEXITCODE -ne 0) { throw "Could not find COLMAP image ID for $InitialImage1" }
-$id2 = & $PythonExe (Join-Path $PSScriptRoot 'get_colmap_image_id.py') $database $InitialImage2
-if ($LASTEXITCODE -ne 0) { throw "Could not find COLMAP image ID for $InitialImage2" }
-& $ColmapExe mapper --database_path $database --image_path $images --output_path $sparse --Mapper.init_image_id1 ([int]$id1) --Mapper.init_image_id2 ([int]$id2) --Mapper.init_min_num_inliers 10 --Mapper.init_min_tri_angle 0.1 --Mapper.init_max_forward_motion 0.999 --Mapper.init_max_error 8 --Mapper.min_num_matches 10 --Mapper.abs_pose_min_num_inliers 10 --Mapper.abs_pose_min_inlier_ratio 0.05
+$mapperArgs = @('--database_path', $database, '--image_path', $images, '--output_path', $sparse,
+    '--Mapper.init_min_num_inliers', '100', '--Mapper.init_min_tri_angle', '0.1',
+    '--Mapper.init_max_forward_motion', '0.999', '--Mapper.init_max_error', '8',
+    '--Mapper.min_num_matches', '10', '--Mapper.abs_pose_min_num_inliers', '10',
+    '--Mapper.abs_pose_min_inlier_ratio', '0.05')
+if ($InitialImage1 -or $InitialImage2) {
+    $id1 = & $PythonExe (Join-Path $PSScriptRoot 'get_colmap_image_id.py') $database $InitialImage1
+    if ($LASTEXITCODE -ne 0) { throw "Could not find COLMAP image ID for $InitialImage1" }
+    $id2 = & $PythonExe (Join-Path $PSScriptRoot 'get_colmap_image_id.py') $database $InitialImage2
+    if ($LASTEXITCODE -ne 0) { throw "Could not find COLMAP image ID for $InitialImage2" }
+    $mapperArgs += @('--Mapper.init_image_id1', [string]$id1, '--Mapper.init_image_id2', [string]$id2)
+}
+& $ColmapExe mapper @mapperArgs
 if ($LASTEXITCODE -ne 0) { throw 'COLMAP sparse mapping failed.' }
-$model = Get-ChildItem $sparse -Directory | Where-Object { Test-Path (Join-Path $_.FullName 'images.bin') } | Sort-Object { (Get-Item (Join-Path $_.FullName 'images.bin')).Length } -Descending | Select-Object -First 1
+$model = $null
+$bestRegisteredImages = -1
+foreach ($candidate in (Get-ChildItem $sparse -Directory | Where-Object { Test-Path (Join-Path $_.FullName 'images.bin') })) {
+    $summary = & $ColmapExe model_analyzer --path $candidate.FullName 2>&1
+    $registeredLine = $summary | Select-String -Pattern 'Registered images:\s*(\d+)'
+    if ($registeredLine -and [int]$registeredLine.Matches[0].Groups[1].Value -gt $bestRegisteredImages) {
+        $bestRegisteredImages = [int]$registeredLine.Matches[0].Groups[1].Value
+        $model = $candidate
+    }
+}
 if (-not $model) { throw "No sparse model was registered. Check image overlap and feature matches." }
 & $ColmapExe model_analyzer --path $model.FullName
 if ($SkipDense) { Write-Host "Sparse SfM complete: $($model.FullName)"; exit 0 }

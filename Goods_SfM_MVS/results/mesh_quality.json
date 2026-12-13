@@ -1,0 +1,48 @@
+{
+  "input_views_registered": 48,
+  "reference_vertices": 85807,
+  "reference_faces": 159901,
+  "reconstruction_vertices": 188878,
+  "reconstruction_faces": 374994,
+  "reference_extents": [
+    0.593915,
+    0.25840399999999997,
+    0.31482299999999996
+  ],
+  "reconstruction_extents_raw": [
+    2.0717803239822388,
+    1.0258627533912659,
+    1.3945793509483337
+  ],
+  "aligned_symmetric_chamfer_mean_over_reference_diameter": 0.013087293993136137,
+  "aligned_symmetric_distance_p95_over_reference_diameter": 0.05292333969479369,
+  "f_score_2pct_reference_diameter": 0.8534,
+  "f_score_5pct_reference_diameter": 0.9447,
+  "alignment_transform_reconstruction_to_reference": [
+    [
+      -0.26868460112215775,
+      0.008782863376888906,
+      -0.04046554925344893,
+      -0.023097101738611087
+    ],
+    [
+      -0.0021169576444057927,
+      -0.26823707443991157,
+      -0.04416338564810592,
+      0.3730371160056819
+    ],
+    [
+      -0.04135357125826236,
+      -0.04333298342457472,
+      0.26517569446947176,
+      -0.019447717134619305
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "note": "Approximate mesh-to-mesh comparison after similarity ICP; the reference asset is used only for evaluation, not reconstruction."
+}

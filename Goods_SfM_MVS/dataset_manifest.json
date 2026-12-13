@@ -1,0 +1,19 @@
+{
+  "dataset_name": "Synthetic Photogrammetric Survey Dataset",
+  "record_url": "https://zenodo.org/records/15402118",
+  "doi": "10.5281/zenodo.15402118",
+  "dataset_license": "CC BY 4.0",
+  "prepared_by": "Visual Computing Lab, CNR-ISTI",
+  "asset_name": "adidas",
+  "asset_title": "Scanned Adidas Sports Shoe",
+  "asset_creator": "3Digify",
+  "asset_original_url": "https://skfb.ly/QZo9",
+  "asset_license": "CC BY 4.0",
+  "source_view_type": "Diffuse-only photogrammetry render",
+  "source_frame_ids": "ADIDAS_D0013.png through ADIDAS_D0060.png",
+  "input_views": 48,
+  "input_resolution": "1280x1280",
+  "image_processing": "Resized from 2000x2000; alpha composited onto RGB 238 gray; binary foreground masks retained at alpha >= 128.",
+  "reference_model": "reference/Mesh.obj",
+  "reference_use": "Evaluation only; never used as COLMAP input or to generate the reconstructed mesh."
+}

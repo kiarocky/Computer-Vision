@@ -6,7 +6,7 @@ An image-based reconstruction project using selected views of the NORA industria
 
 1. Download six adjacent panorama captures from the official Zenodo record with `download_nora_sample.py` (about 1.2 GB of original panorama data; they are not copied into Git).
 2. Reproject each equirectangular panorama into six overlapping perspective images using `make_views.py` (90° field of view, 60° yaw spacing).
-3. Run COLMAP Structure-from-Motion to estimate camera poses and a sparse point cloud. The pipeline seeds incremental mapping with a cross-station image pair that was verified to have a usable baseline; IDs are looked up by image name, not hard-coded.
+3. Run COLMAP Structure-from-Motion to estimate camera poses and a sparse point cloud. By default, COLMAP selects the initial image pair automatically; optional seed-image overrides are available when a specific cross-station pair has been verified for a particular dataset.
 4. Import the undistorted COLMAP scene into OpenMVS; densify the full 960-pixel views using up to eight neighbors, then reconstruct a surface mesh on CPU. Mesh cleanup uses free-space support, a stricter spurious-face filter and no automatic hole closing, so unseen gaps between pipes and frames are not bridged into large solid sheets.
 5. Copy the dense cloud and reconstructed triangle mesh into `results/`, then generate both a shaded mesh image and a self-contained interactive 3D viewer.
 
@@ -32,14 +32,14 @@ python make_views.py
 python make_contact_sheet.py
 ```
 
-After running the reconstruction, `run_colmap.ps1` copies the OpenMVS dense cloud and mesh to `results/` and creates both previews automatically. The defaults use full input resolution (`-DenseResolutionLevel 0`, `-DenseMaxResolution 960`), up to eight source views, free-space support, `--remove-spurious 4`, and `--close-holes 0`. This is intended to keep unsupported surfaces open instead of filling gaps between plant structures. To regenerate previews from an existing mesh later:
+After running the reconstruction, `run_colmap.ps1` copies the OpenMVS dense cloud and mesh to `results/` and creates both previews automatically. COLMAP chooses its initial pair automatically unless both `-InitialImage1` and `-InitialImage2` are supplied. The script now validates manual seed names only when supplied, supports an optional COLMAP mask directory (`-MaskPath`), and selects the sparse model with the highest registered-image count instead of inferring that count from a binary-file size. The defaults use full input resolution (`-DenseResolutionLevel 0`, `-DenseMaxResolution 960`), up to eight source views, free-space support, `--remove-spurious 4`, and `--close-holes 0`. This is intended to keep unsupported surfaces open instead of filling gaps between plant structures. To regenerate previews from an existing mesh later:
 
 ```bash
 python make_preview.py results/refinery_mesh.ply results/refinery_mesh_preview.png
 python make_interactive_preview.py results/refinery_mesh.ply results/refinery_mesh_viewer.html
 ```
 
-Install COLMAP and OpenMVS (Windows x64) from their official release pages. Put `colmap.exe` on `PATH` or set `COLMAP_EXE` to its full path. By default the script looks for OpenMVS 2.4.0 at `../tools/openmvs/vc17/x64/Release`; otherwise pass `-OpenMvsBin`. The script runs feature extraction, matching, seeded sparse mapping, undistortion, OpenMVS dense reconstruction and meshing:
+Install COLMAP and OpenMVS (Windows x64) from their official release pages. Put `colmap.exe` on `PATH` or set `COLMAP_EXE` to its full path. By default the script looks for OpenMVS 2.4.0 at `../tools/openmvs/vc17/x64/Release`; otherwise pass `-OpenMvsBin`. The script runs feature extraction, matching, sparse mapping, undistortion, OpenMVS dense reconstruction and meshing:
 
 ```powershell
 ./run_colmap.ps1

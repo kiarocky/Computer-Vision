@@ -1,0 +1,16 @@
+COLMAP sparse reconstruction summary
+Selected model: sparse/0
+Generated: 2026-12-14 (saved reconstruction run)
+Registered image coverage: 29 / 36
+
+I20261214 04:10:10.539316 20124 model.cc:434] Rigs: 1
+I20261214 04:10:10.540961 20124 model.cc:435] Cameras: 1
+I20261214 04:10:10.541009 20124 model.cc:436] Frames: 29
+I20261214 04:10:10.541044 20124 model.cc:437] Registered frames: 29
+I20261214 04:10:10.541080 20124 model.cc:439] Images: 29
+I20261214 04:10:10.541095 20124 model.cc:440] Registered images: 29
+I20261214 04:10:10.541110 20124 model.cc:442] Points: 540
+I20261214 04:10:10.541142 20124 model.cc:443] Observations: 2188
+I20261214 04:10:10.541169 20124 model.cc:445] Mean track length: 4.051852
+I20261214 04:10:10.541220 20124 model.cc:447] Mean observations per image: 75.448276
+I20261214 04:10:10.541258 20124 model.cc:450] Mean reprojection error: 0.479990px

@@ -70,7 +70,19 @@ foreach ($candidate in (Get-ChildItem $sparse -Directory | Where-Object { Test-P
     }
 }
 if (-not $model) { throw "No sparse model was registered. Check image overlap and feature matches." }
-& $ColmapExe model_analyzer --path $model.FullName
+$modelSummary = @(& $ColmapExe model_analyzer --path $model.FullName 2>&1)
+if ($LASTEXITCODE -ne 0) { throw 'COLMAP model analysis failed.' }
+New-Item -ItemType Directory -Force -Path $results | Out-Null
+$summaryPath = Join-Path $results 'sparse_summary.txt'
+@(
+    'COLMAP sparse reconstruction summary'
+    "Selected model: sparse/$($model.Name)"
+    "Generated: $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss K')"
+    "Registered image coverage: $bestRegisteredImages / $((Get-ChildItem $images -File | Where-Object { $_.Extension -match '^\.(jpg|jpeg|png|tif|tiff)$' }).Count)"
+    ''
+    $modelSummary
+) | Set-Content -LiteralPath $summaryPath -Encoding utf8
+$modelSummary
 if ($SkipDense) { Write-Host "Sparse SfM complete: $($model.FullName)"; exit 0 }
 & $ColmapExe image_undistorter --image_path $images --input_path $model.FullName --output_path $dense --output_type COLMAP --max_image_size 1200
 if ($LASTEXITCODE -ne 0) { throw 'COLMAP image undistortion failed.' }
@@ -110,4 +122,6 @@ Copy-Item -LiteralPath $meshResult -Destination $savedMesh -Force
 if ($LASTEXITCODE -ne 0) { throw 'Shaded mesh preview generation failed.' }
 & $PythonExe (Join-Path $PSScriptRoot 'make_interactive_preview.py') $savedMesh $savedViewer
 if ($LASTEXITCODE -ne 0) { throw 'Interactive mesh viewer generation failed.' }
+& $PythonExe (Join-Path $PSScriptRoot 'mesh_quality.py') $savedMesh (Join-Path $results 'mesh_quality.json')
+if ($LASTEXITCODE -ne 0) { throw 'Mesh quality diagnostics failed.' }
 Write-Host "Saved 3D results and previews under: $results"

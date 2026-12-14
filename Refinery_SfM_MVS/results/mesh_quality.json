@@ -1,0 +1,40 @@
+{
+  "mesh": "refinery_mesh.ply",
+  "vertices": 5409,
+  "faces": 10647,
+  "bounds_min_arbitrary_sfm_units": [
+    -15.407076835632324,
+    -2.4736928939819336,
+    -14.959115028381348
+  ],
+  "bounds_max_arbitrary_sfm_units": [
+    12.88279914855957,
+    0.9440823197364807,
+    18.630239486694336
+  ],
+  "bounding_box_diagonal_arbitrary_sfm_units": 44.048189603568275,
+  "connected_component_count": 8,
+  "largest_component_vertex_counts": [
+    4066,
+    944,
+    321,
+    49,
+    8,
+    7,
+    7,
+    7
+  ],
+  "edge_length_percentiles_arbitrary_sfm_units": {
+    "50": 0.06178763162101315,
+    "95": 0.6226397196935498,
+    "99": 2.019805500682943,
+    "99.9": 3.3572549305917967
+  },
+  "edge_length_percentiles_fraction_of_bbox_diagonal": {
+    "50": 0.001402728061632023,
+    "95": 0.014135421348692858,
+    "99": 0.045854449839167095,
+    "99.9": 0.0762177733252363
+  },
+  "faces_with_edge_over_2_percent_bbox_diagonal": 590
+}

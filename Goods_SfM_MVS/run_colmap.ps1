@@ -1,4 +1,4 @@
-param(
+﻿param(
     [string]$ColmapExe = $env:COLMAP_EXE,
     [string]$OpenMvsBin = $env:OPENMVS_BIN,
     [string]$PythonExe = 'python',
@@ -7,6 +7,8 @@ param(
     [switch]$SkipDense
 )
 $ErrorActionPreference = 'Stop'
+# Native stderr is not necessarily a failure; use exit codes below.
+
 if (-not $ColmapExe) { $ColmapExe = 'colmap' }
 if (-not (Test-Path $OpenMvsBin -PathType Container)) { throw "OpenMVS folder not found: $OpenMvsBin. Pass -OpenMvsBin." }
 $OpenMvsBin = (Resolve-Path $OpenMvsBin).Path
@@ -31,27 +33,40 @@ foreach ($path in @($sparse,$dense,$mvs)) { if (Test-Path $path) { Remove-Item -
 New-Item -ItemType Directory -Force $sparse | Out-Null
 
 Write-Host "Extracting SIFT features from $($imageFiles.Count) masked shoe views..."
-& $ColmapExe feature_extractor --database_path $db --image_path $images `
+& {
+    $ErrorActionPreference = 'Continue'
+    & $ColmapExe feature_extractor --database_path $db --image_path $images `
     --ImageReader.mask_path $masks --ImageReader.single_camera 1 --ImageReader.camera_model SIMPLE_RADIAL `
     --FeatureExtraction.use_gpu 0 --FeatureExtraction.num_threads 4 --SiftExtraction.max_num_features 16000 `
-    2>&1 | Tee-Object -FilePath (Join-Path $logDir 'feature_extractor.log')
+    2>&1 | ForEach-Object { $_.ToString() } | Tee-Object -FilePath (Join-Path $logDir 'feature_extractor.log')
+}
 if ($LASTEXITCODE -ne 0) { throw 'COLMAP feature extraction failed.' }
 
 Write-Host 'Matching all view pairs...'
-& $ColmapExe exhaustive_matcher --database_path $db --FeatureMatching.use_gpu 0 --FeatureMatching.num_threads 4 `
-    2>&1 | Tee-Object -FilePath (Join-Path $logDir 'exhaustive_matcher.log')
+& {
+    $ErrorActionPreference = 'Continue'
+    & $ColmapExe exhaustive_matcher --database_path $db --FeatureMatching.use_gpu 0 --FeatureMatching.num_threads 4 `
+    2>&1 | ForEach-Object { $_.ToString() } | Tee-Object -FilePath (Join-Path $logDir 'exhaustive_matcher.log')
+}
 if ($LASTEXITCODE -ne 0) { throw 'COLMAP exhaustive matching failed.' }
 
 Write-Host 'Building sparse reconstruction...'
-& $ColmapExe mapper --database_path $db --image_path $images --output_path $sparse `
+& {
+    $ErrorActionPreference = 'Continue'
+    & $ColmapExe mapper --database_path $db --image_path $images --output_path $sparse `
     --Mapper.init_min_num_inliers 40 --Mapper.init_min_tri_angle 0.1 --Mapper.min_num_matches 10 `
     --Mapper.abs_pose_min_num_inliers 10 --Mapper.abs_pose_min_inlier_ratio 0.05 `
-    2>&1 | Tee-Object -FilePath (Join-Path $logDir 'mapper.log')
+    2>&1 | ForEach-Object { $_.ToString() } | Tee-Object -FilePath (Join-Path $logDir 'mapper.log')
+}
 if ($LASTEXITCODE -ne 0) { throw 'COLMAP mapper failed.' }
 
 $best = $null; $bestRegistered = -1; $bestSummary = ''
 foreach ($candidate in (Get-ChildItem $sparse -Directory | Where-Object { Test-Path (Join-Path $_.FullName 'images.bin') })) {
-    $summary = (& $ColmapExe model_analyzer --path $candidate.FullName 2>&1 | Out-String)
+    $summary = (& {
+        $ErrorActionPreference = 'Continue'
+        & $ColmapExe model_analyzer --path $candidate.FullName 2>&1 | ForEach-Object { $_.ToString() } | Out-String
+    })
+    if ($LASTEXITCODE -ne 0) { throw 'COLMAP model analyzer failed.' }
     if ($summary -match 'Registered images:\s*(\d+)') {
         $count = [int]$Matches[1]
         if ($count -gt $bestRegistered) { $best = $candidate; $bestRegistered = $count; $bestSummary = $summary }
@@ -64,9 +79,12 @@ if ($SkipDense) { Write-Host "Sparse model saved at $($best.FullName)"; exit 0 }
 if ($bestRegistered -lt [Math]::Ceiling($imageFiles.Count * 0.65)) { throw "Only $bestRegistered/$($imageFiles.Count) views registered; refusing to publish a weak mesh." }
 
 Write-Host 'Undistorting registered images for OpenMVS...'
-& $ColmapExe image_undistorter --image_path $images --input_path $best.FullName --output_path $dense `
+& {
+    $ErrorActionPreference = 'Continue'
+    & $ColmapExe image_undistorter --image_path $images --input_path $best.FullName --output_path $dense `
     --output_type COLMAP --max_image_size $MaxResolution `
-    2>&1 | Tee-Object -FilePath (Join-Path $logDir 'image_undistorter.log')
+    2>&1 | ForEach-Object { $_.ToString() } | Tee-Object -FilePath (Join-Path $logDir 'image_undistorter.log')
+}
 if ($LASTEXITCODE -ne 0) { throw 'COLMAP image undistortion failed.' }
 
 $interface = Join-Path $OpenMvsBin 'InterfaceCOLMAP.exe'
@@ -74,18 +92,27 @@ $densify = Join-Path $OpenMvsBin 'DensifyPointCloud.exe'
 $mesh = Join-Path $OpenMvsBin 'ReconstructMesh.exe'
 foreach ($tool in @($interface,$densify,$mesh)) { if (-not (Test-Path $tool -PathType Leaf)) { throw "Required OpenMVS tool missing: $tool" } }
 New-Item -ItemType Directory -Force $mvs | Out-Null
-& $interface -i $dense -o (Join-Path $mvs 'scene.mvs') --image-folder (Join-Path $dense 'images') `
-    2>&1 | Tee-Object -FilePath (Join-Path $logDir 'openmvs_import.log')
+& {
+    $ErrorActionPreference = 'Continue'
+    & $interface -i $dense -o (Join-Path $mvs 'scene.mvs') --image-folder (Join-Path $dense 'images') `
+    2>&1 | ForEach-Object { $_.ToString() } | Tee-Object -FilePath (Join-Path $logDir 'openmvs_import.log')
+}
 if ($LASTEXITCODE -ne 0) { throw 'OpenMVS import failed.' }
 Push-Location $mvs
 try {
-    & $densify 'scene.mvs' --force-neighbors-from-images 1 --resolution-level $ResolutionLevel `
+    & {
+        $ErrorActionPreference = 'Continue'
+        & $densify 'scene.mvs' --force-neighbors-from-images 1 --resolution-level $ResolutionLevel `
         --max-resolution $MaxResolution --min-resolution 640 --number-views 8 --max-threads 4 `
-        2>&1 | Tee-Object -FilePath (Join-Path $logDir 'densify.log')
+        2>&1 | ForEach-Object { $_.ToString() } | Tee-Object -FilePath (Join-Path $logDir 'densify.log')
+    }
     if ($LASTEXITCODE -ne 0) { throw 'OpenMVS densification failed.' }
-    & $mesh 'scene_dense.mvs' -p 'scene_dense.ply' --free-space-support 1 --remove-spurious 4 `
+    & {
+        $ErrorActionPreference = 'Continue'
+        & $mesh 'scene_dense.mvs' -p 'scene_dense.ply' --free-space-support 1 --remove-spurious 4 `
         --remove-spikes 1 --close-holes 0 --smooth 0 `
-        2>&1 | Tee-Object -FilePath (Join-Path $logDir 'reconstruct_mesh.log')
+        2>&1 | ForEach-Object { $_.ToString() } | Tee-Object -FilePath (Join-Path $logDir 'reconstruct_mesh.log')
+    }
     if ($LASTEXITCODE -ne 0) { throw 'OpenMVS meshing failed.' }
 } finally { Pop-Location }
 
